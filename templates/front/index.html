@@ -1,0 +1,321 @@
+{% extends "front/base.html" %}
+{% load humanize i18n %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow-mark"></span>{% trans "Pena shampun markazi · Toshkent" %}</p>
+      <h1>{% blocktrans %}Sizning uchun <span class="accent">ishonchli</span> <span class="outline">shampun</span>{% endblocktrans %}</h1>
+      <p class="hero-lead">{% trans "Pena shampun, shampun, loson va gigiena vositalari. O'z ishlab chiqarish, kafolat bilan, tez yetkazib beramiz." %}</p>
+
+      <ul class="hero-stats">
+        <li><b>{% trans "5 yil" %}</b><span>{% trans "kafolat" %}</span></li>
+        <li><b>{% trans "24 soat" %}</b><span>{% trans "yetkazish" %}</span></li>
+        <li><b>100%</b><span>{% trans "original" %}</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-side reveal">
+      {% if banners %}
+        <div class="hero-banner" data-banner-slider aria-label="{% trans 'Aksiya va bannerlar' %}">
+          <div class="hero-banner-bar">
+            <span class="hero-banner-label"><i aria-hidden="true"></i>{% trans "Aksiyalar" %}</span>
+
+            {% if banners|length > 1 %}
+              <div class="hero-banner-dots">
+                {% for b in banners %}
+                  <button class="hero-banner-dot{% if forloop.first %} is-active{% endif %}" type="button"
+                          data-banner-dot="{{ forloop.counter0 }}"
+                          aria-label="{{ forloop.counter }} / {{ banners|length }}"
+                          {% if forloop.first %}aria-current="true"{% endif %}></button>
+                {% endfor %}
+              </div>
+              <div class="hero-banner-nav">
+                <button class="hero-banner-btn" type="button" data-banner-prev aria-label="{% trans 'Oldingi banner' %}">←</button>
+                <button class="hero-banner-btn" type="button" data-banner-next aria-label="{% trans 'Keyingi banner' %}">→</button>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="hero-banner-view">
+            {% for b in banners %}
+              <a class="banner-slide{% if forloop.first %} is-active{% endif %}"
+                 href="{% if b.product_1 %}{% url 'product_detail' b.product_1.code %}{% else %}{% url 'all_products' %}{% endif %}"
+                 {% if not forloop.first %}aria-hidden="true" tabindex="-1"{% endif %}>
+                <img src="{{ b.image.url }}" alt="{{ b.title }}"{% if not forloop.first %} loading="lazy"{% endif %}>
+                <span class="banner-shade" aria-hidden="true"></span>
+                <span class="banner-copy">
+                  <b class="banner-title">{{ b.title }}</b>
+                  {% if b.description %}<span class="banner-text">{{ b.description }}</span>{% endif %}
+                  <span class="banner-cta">{% trans "Batafsil" %} <span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="hero-frame hero-frame--compact">
+        {% for p in latest_products %}
+          <a class="hero-item" href="{% url 'product_detail' p.code %}">
+            <span class="hero-item-no">{{ forloop.counter|stringformat:"02d" }}</span>
+            {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.display_name }}" decoding="async">{% endif %}
+            <span class="hero-item-body">
+              <b>{{ p.display_name }}</b>
+              <em>
+                {% if p.discount_status and p.discount_price %}{{ p.discount_price|floatformat:0|intcomma }}{% else %}{{ p.price|floatformat:0|intcomma }}{% endif %} {% trans "so'm" %}
+              </em>
+            </span>
+            <span class="hero-item-arrow" aria-hidden="true">↗</span>
+          </a>
+        {% empty %}
+          <svg class="hero-pipe" viewBox="0 0 420 360" aria-hidden="true" fill="none">
+            <path d="M0 310H150V170H300V0" stroke="#0f766e" stroke-width="40"/>
+            <rect x="120" y="285" width="60" height="50" fill="#000" stroke="#fff" stroke-width="3"/>
+            <rect x="270" y="145" width="60" height="50" fill="#000" stroke="#fff" stroke-width="3"/>
+            <circle cx="300" cy="82" r="26" fill="#000" stroke="#fff" stroke-width="4"/>
+            <path d="M282 82h36M300 64v36" stroke="#fff" stroke-width="4"/>
+          </svg>
+        {% endfor %}
+      </div>
+
+      <div class="hero-badge" aria-hidden="true">
+        <b>100%</b>
+        <span>{% trans "o'z retsepturasi" %}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span>{% trans "O'z retsepturasi" %}</span><i></i>
+      <span>{% trans "Rasmiy kafolat" %}</span><i></i>
+      <span>{% trans "Tez yetkazib berish" %}</span><i></i>
+      <span>{% trans "O'zbekiston bo'ylab" %}</span><i></i>
+      <span>{% trans "Shampun · Pena · Loson" %}</span><i></i>
+      <span>{% trans "Sifatli shampun" %}</span><i></i>
+    </div>
+    <div class="marquee-group">
+      <span>{% trans "O'z retsepturasi" %}</span><i></i>
+      <span>{% trans "Rasmiy kafolat" %}</span><i></i>
+      <span>{% trans "Tez yetkazib berish" %}</span><i></i>
+      <span>{% trans "O'zbekiston bo'ylab" %}</span><i></i>
+      <span>{% trans "Shampun · Pena · Loson" %}</span><i></i>
+      <span>{% trans "Sifatli shampun" %}</span><i></i>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span>{% trans "Bo'limlar" %}</p>
+        <h2>{% trans "Kategoriyalar" %}</h2>
+      </div>
+      <a class="link" href="{% url 'all_products' %}">{% trans "Hammasi" %} <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="cat-grid">
+      {% for c in top_categories %}
+        <a class="cat-tile reveal" href="{% url 'category_filter' c.id %}">
+          <span class="cat-no">{{ forloop.counter|stringformat:"02d" }}</span>
+          {% if c.logo %}<img src="{{ c.logo.url }}" alt="" loading="lazy">{% endif %}
+          <span class="cat-name">{{ c.display_name }}</span>
+          <span class="cat-arrow" aria-hidden="true">→</span>
+        </a>
+      {% empty %}
+        {% for c in categories %}
+          <a class="cat-tile reveal" href="{% url 'category_filter' c.id %}">
+            <span class="cat-no">{{ forloop.counter|stringformat:"02d" }}</span>
+            {% if c.logo %}<img src="{{ c.logo.url }}" alt="" loading="lazy">{% endif %}
+            <span class="cat-name">{{ c.display_name }}</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
+          </a>
+        {% empty %}
+          <p class="empty">{% trans "Kategoriyalar tez orada qo'shiladi." %}</p>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span>{% trans "Bo'limlar bo'yicha" %}</p>
+        <h2>{% trans "Mahsulotlar bo'limlari" %}</h2>
+      </div>
+      <a class="link" href="{% url 'all_products' %}">{% trans "Barcha mahsulotlar" %} <span aria-hidden="true">→</span></a>
+    </div>
+
+    {% for section in product_sections %}
+      <div class="product-section reveal">
+        <div class="product-section-head">
+          <div class="product-section-title">
+            <span class="product-section-no">{{ forloop.counter|stringformat:"02d" }}</span>
+            <h3>{{ section.category.display_name }}</h3>
+          </div>
+          <a class="link" href="{% url 'category_filter' section.category.id %}">{% trans "Hammasi" %} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="product-grid">
+          {% for product in section.products %}
+            {% include "front/_card.html" %}
+          {% endfor %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="empty">{% trans "Mahsulotlar tez orada qo'shiladi." %}</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="promo">
+  <div class="wrap promo-row reveal">
+    <div class="promo-copy">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow-mark"></span>{% trans "Maslahat kerakmi?" %}</p>
+      <h2>{% trans "Katta partiya kerakmi?" %}</h2>
+      <p>{% trans "Kerakli mahsulotlarni katalogdan tanlang, savatga qo'shing va buyurtma bering. Qolganini biz bajaramiz." %}</p>
+    </div>
+    <a class="btn btn--white btn--lg" href="{% url 'all_products' %}">
+      {% trans "Katalogga o'tish" %}
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span>{% trans "Nega Tomchi?" %}</p>
+        <h2>{% trans "Sifat — asosiy quvvat" %}</h2>
+      </div>
+    </div>
+    <div class="perks">
+      <div class="perk reveal">
+        <span class="perk-no">01</span>
+        <h3>{% trans "O'z retsepturasi" %}</h3>
+        <p>{% trans "Faqat o'z ishlab chiqarishimizdagi retsepturalar." %}</p>
+      </div>
+      <div class="perk reveal">
+        <span class="perk-no">02</span>
+        <h3>{% trans "Kafolat" %}</h3>
+        <p>{% trans "Har bir partiyaga sifat nazorati va kafolat beriladi." %}</p>
+      </div>
+      <div class="perk reveal">
+        <span class="perk-no">03</span>
+        <h3>{% trans "Tez yetkazib berish" %}</h3>
+        <p>{% trans "Toshkent bo'ylab bir kunda, viloyatlarga 2–3 kunda." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var sliders = document.querySelectorAll('[data-banner-slider]');
+    sliders.forEach(function (slider) {
+      var slides = slider.querySelectorAll('.banner-slide');
+      var dots = slider.querySelectorAll('[data-banner-dot]');
+      if (slides.length < 2) { return; }
+
+      var index = 0;
+      var timer = null;
+      var startX = null;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function show(next) {
+        next = (next + slides.length) % slides.length;
+        if (next === index) { return; }
+
+        slides[index].classList.remove('is-active');
+        slides[index].setAttribute('aria-hidden', 'true');
+        slides[index].setAttribute('tabindex', '-1');
+
+        index = next;
+        slides[index].classList.add('is-active');
+        slides[index].removeAttribute('aria-hidden');
+        slides[index].removeAttribute('tabindex');
+
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === index);
+          if (i === index) {
+            dot.setAttribute('aria-current', 'true');
+          } else {
+            dot.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      function start() {
+        stop();
+        if (reduced || document.hidden) { return; }
+        timer = setInterval(function () { show(index + 1); }, 5000);
+      }
+
+      slider.addEventListener('mouseenter', stop);
+      slider.addEventListener('mouseleave', start);
+      slider.addEventListener('focusin', stop);
+      slider.addEventListener('focusout', start);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { stop(); } else { start(); }
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          show(parseInt(dot.getAttribute('data-banner-dot'), 10));
+          start();
+        });
+      });
+
+      var prev = slider.querySelector('[data-banner-prev]');
+      var next = slider.querySelector('[data-banner-next]');
+      if (prev) {
+        prev.addEventListener('click', function (event) {
+          event.preventDefault();
+          show(index - 1);
+          start();
+        });
+      }
+      if (next) {
+        next.addEventListener('click', function (event) {
+          event.preventDefault();
+          show(index + 1);
+          start();
+        });
+      }
+
+      slider.addEventListener('touchstart', function (event) {
+        startX = event.touches[0].clientX;
+        stop();
+      }, { passive: true });
+      slider.addEventListener('touchend', function (event) {
+        if (startX === null) { return; }
+        var delta = event.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(delta) > 45) {
+          show(index + (delta < 0 ? 1 : -1));
+        }
+        start();
+      }, { passive: true });
+
+      start();
+    });
+  })();
+</script>
+{% endblock %}

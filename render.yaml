@@ -1,0 +1,69 @@
+services:
+  # Ko'p so'rovlarda ham bloklanmaslik uchun: PostgreSQL + Redis + bir nechta
+  # gunicorn ishchisi (config/gunicorn_conf.py) va orqa fonda Celery worker.
+  - type: web
+    name: tomchi
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT -c config/gunicorn_conf.py
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings
+      - key: DATABASE_URL
+        fromService:
+          type: postgres
+          name: tomchi-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: tomchi-redis
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: .onrender.com,localhost,127.0.0.1
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: WEB_THREADS
+        value: "4"
+      - key: PYTHON_VERSION
+        value: 3.12.0
+
+  # Telegram xabarlari so'rov jarayonini kutishga majbur qilmaydi.
+  - type: worker
+    name: tomchi-worker
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: celery -A config worker -l warning --concurrency=2
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings
+      - key: DATABASE_URL
+        fromService:
+          type: postgres
+          name: tomchi-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: tomchi-redis
+          property: connectionString
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.0
+
+  - type: postgres
+    name: tomchi-db
+    plan: free
+
+  - type: redis
+    name: tomchi-redis
+    plan: free

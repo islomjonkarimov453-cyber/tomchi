@@ -1,0 +1,25 @@
+{% extends "front/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Kategoriya" %} — Tomchi{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-mark"></span>{% trans "Kategoriya" %}</p>
+      <h1>{{ category.display_name }}</h1>
+    </div>
+    <p class="muted">{% blocktrans with count=page_obj.paginator.count %}{{ count }} ta mahsulot{% endblocktrans %}</p>
+  </div>
+
+  <div class="product-grid section-pad">
+    {% for product in products %}
+      {% include "front/_card.html" %}
+    {% empty %}
+      <p class="empty">{% trans "Bu kategoriyada hozircha mahsulot yo'q." %} <a class="link" href="{% url 'all_products' %}">{% trans "Katalogga qaytish" %}</a></p>
+    {% endfor %}
+  </div>
+  {% include "front/_pagination.html" %}
+</div>
+{% endblock %}

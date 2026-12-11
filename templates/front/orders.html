@@ -1,0 +1,312 @@
+{% extends "front/base.html" %}
+{% load humanize i18n %}
+
+{% block title %}{% trans "Buyurtmalarim" %} — Tomchi{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-mark"></span>{% trans "Shaxsiy kabinet" %}</p>
+      <h1>{% trans "Buyurtmalarim" %}</h1>
+    </div>
+    <a class="btn btn--outline-dark" href="{% url 'profile' %}">{% trans "Profilga qaytish" %}</a>
+  </div>
+
+  {% if orders %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{% trans "Sana" %}</th>
+            <th>{% trans "Mahsulotlar" %}</th>
+            <th>{% trans "Summa" %}</th>
+            <th>{% trans "Holati" %}</th>
+            <th>{% trans "Amal" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+            <tr>
+              <td>{{ o.date|date:"d.m.Y H:i" }}</td>
+              <td>{% blocktrans with count=o.count_product %}{{ count }} ta{% endblocktrans %}</td>
+              <td>{{ o.cart_total_price|floatformat:0|intcomma }} {% trans "so'm" %}</td>
+              <td>
+                <span class="status status--{{ o.status }}">{% if o.status == 1 %}{% trans "No Faol" %}{% elif o.status == 2 %}{% trans "Yig'ilmoqda" %}{% elif o.status == 3 %}{% trans "Yo'lda" %}{% elif o.status == 4 %}{% trans "Yetkazilgan" %}{% elif o.status == 5 %}{% trans "Qaytarilgan" %}{% elif o.status == 6 %}{% trans "Bekor qilingan" %}{% else %}{{ o.get_status_display }}{% endif %}</span>
+                {% if o.status == 6 and o.cancel_reason %}<div class="order-cancel-reason">{% blocktrans with reason=o.cancel_reason %}Sabab: {{ reason }}{% endblocktrans %}</div>{% endif %}
+              </td>
+              <td class="order-actions">
+                {% if o.status == 2 or o.status == 3 %}
+                  <form method="post" action="{% url 'cancel_order' o.code %}" class="cancel-order-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="reason" value="">
+                    <button class="btn btn--cancel" type="submit">{% trans "Bekor qilish" %}</button>
+                  </form>
+                {% endif %}
+                {% if o.status == 4 %}
+                  {% if o.review %}
+                    <span class="review-done" title="{{ o.review.comment }}">★ {{ o.review.rating }}/5</span>
+                  {% else %}
+                    <button class="btn btn--review" type="button" data-review-url="{% url 'add_review' o.code %}">{% trans "Sharh qoldirish" %}</button>
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">{% trans "Hali buyurtma bermagansiz." %} <a class="link" href="{% url 'all_products' %}">{% trans "Katalogga o'tish" %}</a></p>
+  {% endif %}
+</div>
+
+<div class="cancel-modal" id="cancel-modal" hidden>
+  <div class="cancel-modal-backdrop" data-close></div>
+  <div class="cancel-modal-card" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+    <div class="cancel-modal-head">
+      <h3 id="cancel-modal-title">{% trans "Buyurtmani bekor qilish" %}</h3>
+      <button type="button" class="cancel-modal-close" data-close aria-label="{% trans 'Yopish' %}">&times;</button>
+    </div>
+    <p class="cancel-modal-sub">{% trans "Bekor qilish sababini tanlang:" %}</p>
+    <div class="cancel-reasons">
+      <label class="cancel-reason">
+        <input type="radio" name="cancel-reason" value="{% trans 'Mahsulot menga kerak emas' %}" checked>
+        <span>{% trans "Mahsulot menga kerak emas" %}</span>
+      </label>
+      <label class="cancel-reason">
+        <input type="radio" name="cancel-reason" value="{% trans 'Buyurtmani xato berdim' %}">
+        <span>{% trans "Buyurtmani xato berdim" %}</span>
+      </label>
+      <label class="cancel-reason">
+        <input type="radio" name="cancel-reason" value="{% trans 'Yetkazib berish shartlari mos kelmadi' %}">
+        <span>{% trans "Yetkazib berish shartlari mos kelmadi" %}</span>
+      </label>
+    </div>
+    <div class="cancel-modal-actions">
+      <button type="button" class="btn btn--outline-dark" data-close>{% trans "Yopish" %}</button>
+      <button type="button" class="btn btn--cancel-solid" id="cancel-modal-confirm">{% trans "Bekor qilish" %}</button>
+    </div>
+  </div>
+</div>
+
+<div class="cancel-modal" id="review-modal" hidden>
+  <div class="cancel-modal-backdrop" data-close-review></div>
+  <div class="cancel-modal-card" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="cancel-modal-head">
+      <h3 id="review-modal-title">{% trans "Buyurtma haqida fikringiz" %}</h3>
+      <button type="button" class="cancel-modal-close" data-close-review aria-label="{% trans 'Yopish' %}">&times;</button>
+    </div>
+    <p class="cancel-modal-sub">{% trans "Reytingni tanlang:" %}</p>
+    <div class="star-rating" id="star-rating">
+      <button type="button" class="star" data-value="1" aria-label="1">★</button>
+      <button type="button" class="star" data-value="2" aria-label="2">★</button>
+      <button type="button" class="star" data-value="3" aria-label="3">★</button>
+      <button type="button" class="star" data-value="4" aria-label="4">★</button>
+      <button type="button" class="star" data-value="5" aria-label="5">★</button>
+    </div>
+    <textarea class="review-comment" id="review-comment" rows="3" placeholder="{% trans 'Sharhingizni yozing (ixtiyoriy)' %}"></textarea>
+    <div class="cancel-modal-actions">
+      <button type="button" class="btn btn--outline-dark" data-close-review>{% trans "Yopish" %}</button>
+      <button type="button" class="btn btn--cancel-solid" id="review-modal-confirm">{% trans "Yuborish" %}</button>
+    </div>
+    {% csrf_token %}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var CANCELLED_LABEL = "{% trans 'Bekor qilingan' %}";
+    var CANCELLED_REASON_PREFIX = "{% trans 'Sabab:' %}";
+    var OK_MSG = "{% trans 'Buyurtma bekor qilindi' %}";
+    var REVIEW_OK_MSG = "{% trans 'Sharhingiz uchun rahmat!' %}";
+    var ERR_MSG = "{% trans 'Xatolik yuz berdi' %}";
+
+    function csrfToken(form) {
+      return form.querySelector('[name=csrfmiddlewaretoken]').value;
+    }
+
+    /* ---------- Bekor qilish modali ---------- */
+    var modal = document.getElementById('cancel-modal');
+    var confirmBtn = document.getElementById('cancel-modal-confirm');
+    var activeForm = null;
+
+    function openModal(form) {
+      activeForm = form;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      activeForm = null;
+    }
+
+    modal.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+
+    var forms = document.querySelectorAll('.cancel-order-form');
+    forms.forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        openModal(form);
+      });
+    });
+
+    confirmBtn.addEventListener('click', function () {
+      if (!activeForm) return;
+      var form = activeForm;
+      var checked = modal.querySelector('input[name="cancel-reason"]:checked');
+      var reason = checked ? checked.value : '';
+      closeModal();
+
+      var row = form.closest('tr');
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+
+      var body = new URLSearchParams();
+      body.append('reason', reason);
+      body.append('csrfmiddlewaretoken', csrfToken(form));
+
+      fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: body.toString(),
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (result) {
+          if (!result.ok || !result.data.ok) {
+            btn.disabled = false;
+            window.tomchiToast((result.data && result.data.error) || ERR_MSG, true);
+            return;
+          }
+          window.tomchiToast(OK_MSG, false);
+          var statusCell = row.querySelector('.status');
+          if (statusCell) {
+            statusCell.textContent = CANCELLED_LABEL;
+            statusCell.className = 'status status--6';
+          }
+          if (reason) {
+            var reasonDiv = document.createElement('div');
+            reasonDiv.className = 'order-cancel-reason';
+            reasonDiv.textContent = CANCELLED_REASON_PREFIX + ' ' + reason;
+            statusCell.parentNode.appendChild(reasonDiv);
+          }
+          form.remove();
+        })
+        .catch(function () {
+          btn.disabled = false;
+          window.tomchiToast(ERR_MSG, true);
+        });
+    });
+
+    /* ---------- Sharh modali ---------- */
+    var reviewModal = document.getElementById('review-modal');
+    var reviewConfirm = document.getElementById('review-modal-confirm');
+    var starWrap = document.getElementById('star-rating');
+    var commentInput = document.getElementById('review-comment');
+    var reviewUrl = null;
+    var selectedRating = 0;
+
+    function paintStars(value) {
+      starWrap.querySelectorAll('.star').forEach(function (star) {
+        star.classList.toggle('is-on', parseInt(star.dataset.value, 10) <= value);
+      });
+    }
+
+    starWrap.querySelectorAll('.star').forEach(function (star) {
+      star.addEventListener('click', function () {
+        selectedRating = parseInt(star.dataset.value, 10);
+        paintStars(selectedRating);
+      });
+      star.addEventListener('mouseenter', function () {
+        paintStars(parseInt(star.dataset.value, 10));
+      });
+    });
+    starWrap.addEventListener('mouseleave', function () {
+      paintStars(selectedRating);
+    });
+
+    function openReviewModal(url) {
+      reviewUrl = url;
+      selectedRating = 0;
+      paintStars(0);
+      commentInput.value = '';
+      reviewModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReviewModal() {
+      reviewModal.hidden = true;
+      document.body.style.overflow = '';
+      reviewUrl = null;
+    }
+
+    reviewModal.querySelectorAll('[data-close-review]').forEach(function (el) {
+      el.addEventListener('click', closeReviewModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!modal.hidden) closeModal();
+        if (!reviewModal.hidden) closeReviewModal();
+      }
+    });
+
+    document.querySelectorAll('[data-review-url]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openReviewModal(btn.dataset.reviewUrl);
+      });
+    });
+
+    reviewConfirm.addEventListener('click', function () {
+      if (!reviewUrl) return;
+      if (!selectedRating) {
+        window.tomchiToast("{% trans 'Iltimos, reytingni tanlang' %}", true);
+        return;
+      }
+      var btn = document.querySelector('[data-review-url="' + reviewUrl + '"]');
+      if (btn) btn.disabled = true;
+
+      var body = new URLSearchParams();
+      body.append('rating', selectedRating);
+      body.append('comment', commentInput.value.trim());
+      body.append('csrfmiddlewaretoken', document.querySelector('#review-modal [name=csrfmiddlewaretoken]').value);
+
+      fetch(reviewUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: body.toString(),
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (result) {
+          closeReviewModal();
+          if (!result.ok || !result.data.ok) {
+            if (btn) btn.disabled = false;
+            window.tomchiToast((result.data && result.data.error) || ERR_MSG, true);
+            return;
+          }
+          window.tomchiToast(REVIEW_OK_MSG, false);
+          if (btn) {
+            var badge = document.createElement('span');
+            badge.className = 'review-done';
+            badge.textContent = '★ ' + selectedRating + '/5';
+            btn.replaceWith(badge);
+          }
+        })
+        .catch(function () {
+          closeReviewModal();
+          if (btn) btn.disabled = false;
+          window.tomchiToast(ERR_MSG, true);
+        });
+    });
+  })();
+</script>
+{% endblock %}

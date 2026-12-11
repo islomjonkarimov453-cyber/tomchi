@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" role="img" aria-label="Tomchi shampun">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#123a52" stroke-width="1"/>
+    </pattern>
+    <pattern id="gridBig" width="240" height="240" patternUnits="userSpaceOnUse">
+      <path d="M240 0H0V240" fill="none" stroke="#1d4258" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1600" fill="#0f2a43"/>
+  <rect width="1200" height="1600" fill="url(#grid)"/>
+  <rect width="1200" height="1600" fill="url(#gridBig)"/>
+
+  <g fill="none" stroke="#0f766e" stroke-width="10">
+    <path d="M-40 320h360v240h260"/>
+    <path d="M1240 1120H900V860H640"/>
+    <path d="M-40 1360h300v-160"/>
+  </g>
+  <g fill="#0f766e">
+    <rect x="300" y="300" width="40" height="40"/>
+    <rect x="560" y="540" width="40" height="40"/>
+    <rect x="620" y="840" width="40" height="40"/>
+    <rect x="880" y="1100" width="40" height="40"/>
+    <rect x="240" y="1180" width="40" height="40"/>
+  </g>
+
+  <g fill="none" stroke="#ffffff" stroke-width="3" opacity=".65">
+    <path d="M90 520h240v200h200"/>
+    <path d="M110 560h200v160h240"/>
+    <path d="M840 240v220h280"/>
+  </g>
+  <g fill="#ffffff" opacity=".65">
+    <circle cx="90" cy="520" r="7"/>
+    <circle cx="530" cy="720" r="7"/>
+    <circle cx="110" cy="560" r="7"/>
+    <circle cx="550" cy="720" r="7"/>
+    <circle cx="840" cy="240" r="7"/>
+    <circle cx="1120" cy="460" r="7"/>
+  </g>
+
+  <path d="M530 430c-175 0-290 130-290 300s115 300 290 300c120 0 220-60 265-150l-130-70c-26 50-74 80-135 80-90 0-155-65-155-160s65-160 155-160c61 0 109 30 135 80l130-70c-45-90-145-150-265-150Z" fill="none" stroke="#ffffff" stroke-width="14"/>
+  <path d="M600 730h250l90 90" fill="none" stroke="#0f766e" stroke-width="18"/>
+
+  <g fill="#ffffff" font-family="'Courier New', monospace" font-size="22" letter-spacing="8">
+    <text x="90" y="1440">TOMCHI / SHAMPUN</text>
+    <text x="90" y="1480" fill="#0f766e">BOSHQARUV TIZIMI</text>
+    <text x="90" y="90" fill="#7d97a1">EST. 2026</text>
+    <text x="980" y="1500" fill="#7d97a1">01 / 01</text>
+  </g>
+
+  <rect x="0" y="1520" width="1200" height="80" fill="#0f766e"/>
+  <g fill="#ffffff" font-family="'Courier New', monospace" font-size="18" letter-spacing="5">
+    <text x="90" y="1568">OQ / QORA / QIZIL</text>
+    <text x="860" y="1568">TOMCHI.UZ</text>
+  </g>
+</svg>

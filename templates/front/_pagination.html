@@ -1,0 +1,26 @@
+{% load i18n %}
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="{% trans 'Sahifalar' %}">
+  {% if page_obj.has_previous %}
+    <a class="page-btn" href="?{% querystring page=page_obj.previous_page_number %}" rel="prev">← {% trans "Oldingi" %}</a>
+  {% else %}
+    <span class="page-btn is-disabled" aria-disabled="true">← {% trans "Oldingi" %}</span>
+  {% endif %}
+
+  <span class="page-numbers">
+    {% for p in page_obj.paginator.page_range %}
+      {% if p == page_obj.number %}
+        <span class="page-num is-active" aria-current="page">{{ p }}</span>
+      {% else %}
+        <a class="page-num" href="?{% querystring page=p %}">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+  </span>
+
+  {% if page_obj.has_next %}
+    <a class="page-btn" href="?{% querystring page=page_obj.next_page_number %}" rel="next">{% trans "Keyingi" %} →</a>
+  {% else %}
+    <span class="page-btn is-disabled" aria-disabled="true">{% trans "Keyingi" %} →</span>
+  {% endif %}
+</nav>
+{% endif %}
