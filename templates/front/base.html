@@ -35,7 +35,7 @@
           <button class="lang-btn{% if LANGUAGE_CODE == 'en' %} is-active{% endif %}" type="submit" name="language" value="en">EN</button>
         </form>
         <span class="topbar-sep" aria-hidden="true"></span>
-        <a href="tel:+998901234567">+998 95 267 56 16</a>
+        <a href="tel:+998952675616">+998 95 267 56 16</a>
         <span class="topbar-sep" aria-hidden="true"></span>
         <a href="https://t.me/tomchi_uz">Telegram</a>
         <span class="topbar-sep" aria-hidden="true"></span>
@@ -129,10 +129,10 @@
       <div>
         <p class="footer-title">{% trans "Aloqa" %}</p>
         <ul>
-          <li><a href="tel:+998901234567">+998 95 267 56 16</a></li>
+          <li><a href="tel:+998952675616">+998 95 267 56 16</a></li>
           <li><a href="https://t.me/tomchi_uz">Telegram: @tomchi_uz</a></li>
-          <li>{% trans "Farg'ona shahar Yozyovon tumani" %}</li>
-          <li>{% trans "Har kuni 8sa345TR:00 dan 22:00 gacha" %}</li>
+          <li>{% trans "Toshkent shahar" %}</li>
+          <li>{% trans "Har kuni 8:00 dan 22:00 gacha" %}</li>
         </ul>
       </div>
     </div>
@@ -233,7 +233,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('{% static "sw.js" %}').catch(function () {});
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
       });
     }
   </script>

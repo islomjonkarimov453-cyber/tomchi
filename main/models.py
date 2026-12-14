@@ -81,6 +81,12 @@ class Product(Code):
             models.Index(fields=['price'], name='product_price_idx'),
             models.Index(fields=['discount_status', 'count'], name='product_stock_idx'),
         ]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(count__gte=0),
+                name='product_count_non_negative',
+            ),
+        ]
 
 
 class Banner(models.Model):
@@ -92,12 +98,12 @@ class Banner(models.Model):
 
 
 CART_STATUS = (
-    (1, 'No Faol'),
+    (1, "Faol savat"),
     (2, "Yig'ilmoqda"),
     (3, "Yo'lda"),
     (4, "Yetkazilgan"),
     (5, "Qaytarilgan"),
-    (6, "Bekor qilingan")
+    (6, "Bekor qilingan"),
 )
 
 class Cart(Code):
@@ -189,6 +195,10 @@ class CartProduct(Code):
         constraints = [
             models.UniqueConstraint(
                 fields=['cart', 'product'], name='uniq_product_in_cart'
+            ),
+            models.CheckConstraint(
+                condition=Q(count__gt=0),
+                name='cart_product_count_positive',
             ),
         ]
 

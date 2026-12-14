@@ -32,7 +32,7 @@
               <td>{% blocktrans with count=o.count_product %}{{ count }} ta{% endblocktrans %}</td>
               <td>{{ o.cart_total_price|floatformat:0|intcomma }} {% trans "so'm" %}</td>
               <td>
-                <span class="status status--{{ o.status }}">{% if o.status == 1 %}{% trans "No Faol" %}{% elif o.status == 2 %}{% trans "Yig'ilmoqda" %}{% elif o.status == 3 %}{% trans "Yo'lda" %}{% elif o.status == 4 %}{% trans "Yetkazilgan" %}{% elif o.status == 5 %}{% trans "Qaytarilgan" %}{% elif o.status == 6 %}{% trans "Bekor qilingan" %}{% else %}{{ o.get_status_display }}{% endif %}</span>
+                <span class="status status--{{ o.status }}">{% if o.status == 1 %}{% trans "Faol savat" %}{% elif o.status == 2 %}{% trans "Yig'ilmoqda" %}{% elif o.status == 3 %}{% trans "Yo'lda" %}{% elif o.status == 4 %}{% trans "Yetkazilgan" %}{% elif o.status == 5 %}{% trans "Qaytarilgan" %}{% elif o.status == 6 %}{% trans "Bekor qilingan" %}{% else %}{{ o.get_status_display }}{% endif %}</span>
                 {% if o.status == 6 and o.cancel_reason %}<div class="order-cancel-reason">{% blocktrans with reason=o.cancel_reason %}Sabab: {{ reason }}{% endblocktrans %}</div>{% endif %}
               </td>
               <td class="order-actions">

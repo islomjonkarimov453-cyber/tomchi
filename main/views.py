@@ -243,8 +243,12 @@ def cart(request):
 def add_to_cart(request, product_code):
     product = get_object_or_404(Product, code=product_code)
     cart = _get_or_create_cart(request.user)
-    add_to_cart_service(cart, product, 1)
-    messages.success(request, _("Savatga qo'shildi"))
+    try:
+        add_to_cart_service(cart, product, 1)
+    except OrderError as exc:
+        messages.error(request, _(exc.message))
+    else:
+        messages.success(request, _("Savatga qo'shildi"))
     return redirect(request.META.get('HTTP_REFERER', 'index'))
 
 
@@ -253,8 +257,12 @@ def cart_product_count_pilus(request, cartproduct_code):
     cp = get_object_or_404(
         CartProduct, code=cartproduct_code, cart__user=request.user, cart__status=1
     )
-    CartProduct.objects.filter(pk=cp.pk).update(count=F('count') + 1)
-    messages.success(request, _("Savat yangilandi"))
+    try:
+        add_to_cart_service(cp.cart, cp.product, 1)
+    except OrderError as exc:
+        messages.error(request, _(exc.message))
+    else:
+        messages.success(request, _("Savat yangilandi"))
     return redirect('cart')
 
 

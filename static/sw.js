@@ -1,6 +1,7 @@
-const CACHE_NAME = 'tomchi-v3';
+const CACHE_NAME = 'tomchi-v4';
 const STATIC_ASSETS = [
   '/static/css/style.css',
+  '/static/manifest.webmanifest',
   '/static/icons/icon-192.png',
   '/static/icons/icon-512.png',
 ];

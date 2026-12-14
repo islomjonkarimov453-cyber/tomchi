@@ -306,7 +306,13 @@ class CartItemView(APIView):
         count = serializer.validated_data['count']
 
         cart = get_active_cart(request.user)
-        created = add_product_to_cart(cart, product, count)
+        try:
+            created = add_product_to_cart(cart, product, count)
+        except OrderError as exc:
+            return Response(
+                {'detail': exc.message, 'code': exc.code},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         return cart_response(
             request,
             cart,
@@ -334,6 +340,17 @@ class CartItemDetailView(APIView):
         if count == 0:
             item.delete()
         else:
+            if count > item.product.count:
+                return Response(
+                    {
+                        'detail': (
+                            f"{item.product.name} uchun omborda "
+                            f"{item.product.count} ta qoldi."
+                        ),
+                        'code': 'no_stock',
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
             item.count = count
             item.save(update_fields=['count'])
         return cart_response(request, cart)

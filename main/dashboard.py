@@ -33,7 +33,8 @@ def low_stock_badge(request):
 
 
 def new_orders_badge(request):
-    count = Cart.objects.filter(status=1).count()
+    # "Yangi buyurtmalar" — checkout qilingan, lekin hali yo'lga chiqmagan.
+    count = Cart.objects.filter(status=2).count()
     return count or ""
 
 
@@ -43,10 +44,12 @@ def dashboard_callback(request, context):
     today = timezone.localdate()
 
     carts = Cart.objects.select_related("user")
+    order_carts = carts.exclude(status=1)
     products = Product.objects.select_related("category")
 
-    orders_count = carts.count()
-    week_orders = carts.filter(date__gte=week_ago).count()
+    orders_count = order_carts.count()
+    active_carts_count = carts.filter(status=1).count()
+    week_orders = order_carts.filter(date__gte=week_ago).count()
     revenue = (
         CartProduct.objects.filter(cart__status__in=[2, 3, 4]).aggregate(
             total=Sum(
@@ -67,7 +70,9 @@ def dashboard_callback(request, context):
 
     statuses = []
     for value, label in CART_STATUS:
-        count = carts.filter(status=value).count()
+        if value == 1:
+            continue
+        count = order_carts.filter(status=value).count()
         statuses.append(
             {
                 "label": label,
@@ -78,7 +83,7 @@ def dashboard_callback(request, context):
         )
 
     recent_orders = list(
-        carts.prefetch_related('cartproduct_set__product').order_by("-date")[:6]
+        order_carts.prefetch_related('cartproduct_set__product').order_by("-date")[:6]
     )
     for order in recent_orders:
         order.qv_tone = STATUS_TONES.get(order.status, "idle")
@@ -99,7 +104,7 @@ def dashboard_callback(request, context):
                 {
                     "label": "Buyurtmalar",
                     "value": _number(orders_count),
-                    "hint": f"{week_orders} ta shu hafta",
+                    "hint": f"{week_orders} ta shu hafta · {active_carts_count} faol savat",
                     "icon": "receipt_long",
                     "url": reverse("admin:main_cart_changelist"),
                 },

@@ -80,16 +80,35 @@ def get_or_create_active_cart(user):
 
 @retry_on_db_lock
 def add_to_cart(cart, product, count):
-    """Mahsulotni savatga qo'shadi yoki mavjud qator sonini oshiradi."""
+    """Mahsulotni savatga qo'shadi yoki mavjud qator sonini oshiradi.
+
+    Savatga qo'shishda qoldiq tekshiriladi: foydalanuvchi omborda boridan
+    ko'proq mahsulot qo'sha olmaydi. Yakuniy nazorat checkout paytida yana
+    bajariladi (parallel buyurtmalar uchun).
+    """
+
+    if count is None or int(count) < 1:
+        raise OrderError("Mahsulot soni kamida 1 bo'lishi kerak.", code='bad_count')
+    count = int(count)
+
     for _ in range(3):
         try:
             with transaction.atomic():
+                # Qoldiq o'zgarishini qulflaymiz (PostgreSQL'da samarali).
+                locked_product = Product.objects.select_for_update().get(pk=product.pk)
                 item = (
                     CartProduct.objects.select_for_update()
                     .filter(cart=cart, product=product)
                     .order_by('pk')
                     .first()
                 )
+                current = item.count if item is not None else 0
+                if current + count > locked_product.count:
+                    available = max(0, locked_product.count - current)
+                    raise OrderError(
+                        f"{locked_product.name} uchun omborda {available} ta qoldi.",
+                        code='no_stock',
+                    )
                 if item is None:
                     CartProduct.objects.create(
                         cart=cart, product=product, count=count

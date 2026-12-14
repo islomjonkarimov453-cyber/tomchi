@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='700' viewBox='0 0 1600 700'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#4a3458'/>
+      <stop offset='100%' stop-color='#7a5c8a'/>
+    </linearGradient>
+  </defs>
+  <rect width='1600' height='700' fill='url(#bg)'/>
+  <circle cx='1320' cy='180' r='220' fill='#ffffff' fill-opacity='0.06'/>
+  <circle cx='1180' cy='560' r='260' fill='#ffffff' fill-opacity='0.05'/>
+  <g transform='translate(980 120)'>
+    <rect x='70' y='0' rx='10' width='52' height='40' fill='#d8ebe7'/>
+    <path d='M30 52 C18 90 10 140 10 210 C10 320 48 390 98 390 C148 390 186 320 186 210 C186 140 178 90 166 52 Z' fill='rgba(255,255,255,0.92)'/>
+    <rect x='58' y='210' rx='10' width='80' height='54' fill='#7a5c8a'/>
+    <text x='98' y='244' text-anchor='middle' font-size='14' font-family='Arial,sans-serif' font-weight='700' fill='#ffffff'>TOMCHI</text>
+  </g>
+  <g transform='translate(1210 170) scale(0.82)'>
+    <rect x='70' y='0' rx='10' width='52' height='40' fill='#d8ebe7'/>
+    <path d='M30 52 C18 90 10 140 10 210 C10 320 48 390 98 390 C148 390 186 320 186 210 C186 140 178 90 166 52 Z' fill='rgba(255,255,255,0.75)'/>
+  </g>
+  <text x='100' y='170' font-size='72' font-family='Arial,sans-serif' font-weight='700' fill='#ffffff'>Oilaviy to'plamlar — qulay va tejamkor</text>
+  <text x='100' y='250' font-size='34' font-family='Arial,sans-serif' fill='#dff3ef'>Tayyor to'plamlarni tanlang: oila, erkaklar yoki bolalar parvarishi uchun.</text>
+  <rect x='100' y='320' rx='34' width='240' height='68' fill='#ffffff'/>
+  <text x='220' y='364' text-anchor='middle' font-size='24' font-family='Arial,sans-serif' font-weight='700' fill='#4a3458'>Tomchi.uz</text>
+  <text x='100' y='610' font-size='24' font-family='Arial,sans-serif' fill='#d7ece8'>Original mahsulot · Tez yetkazib berish · O'zbekiston bo'ylab</text>
+</svg>

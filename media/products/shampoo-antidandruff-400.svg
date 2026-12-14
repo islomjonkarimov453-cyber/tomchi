@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800' role='img' aria-label='Tomchi Shampoo Anti-Dandruff 400ml'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#f1f9f8'/>
+      <stop offset='100%' stop-color='#ffffff'/>
+    </linearGradient>
+    <linearGradient id='g1' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#2b7a78' stop-opacity='0.92'/>
+      <stop offset='100%' stop-color='#2b7a78' stop-opacity='0.68'/>
+    </linearGradient>
+  </defs>
+  <rect width='800' height='800' fill='url(#bg)'/>
+  <circle cx='650' cy='120' r='160' fill='#2b7a78' fill-opacity='0.06'/>
+  <circle cx='120' cy='700' r='180' fill='#2b7a78' fill-opacity='0.05'/>
+  <text x='400' y='92' text-anchor='middle' font-size='28' font-family='Arial,sans-serif' font-weight='700' letter-spacing='8' fill='#2b7a78'>TOMCHI</text>
+  
+          <g transform='translate(320 170)'>
+            <rect x='52' y='0' rx='10' width='56' height='46' fill='#d8ebe7' stroke='#2b7a78' stroke-width='6'/>
+            <rect x='38' y='38' rx='22' width='84' height='70' fill='#ffffff' stroke='#2b7a78' stroke-width='6'/>
+            <path d='M20 120 C10 150 0 190 0 250 C0 340 36 390 80 390 C124 390 160 340 160 250 C160 190 150 150 140 120 Z' fill='url(#g1)' stroke='#2b7a78' stroke-width='6'/>
+            <ellipse cx='80' cy='220' rx='48' ry='64' fill='rgba(255,255,255,0.35)'/>
+            <rect x='30' y='250' rx='10' width='100' height='58' fill='rgba(255,255,255,0.82)'/>
+            <text x='80' y='286' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='#2b7a78'>TOMCHI</text>
+          </g>
+        
+  <text x='400' y='700' text-anchor='middle' font-size='34' font-family='Arial,sans-serif' font-weight='700' fill='#163235'>Tomchi Shampoo Anti-Dandruff 400ml</text>
+  <text x='400' y='740' text-anchor='middle' font-size='22' font-family='Arial,sans-serif' fill='#5c7075'>400 ml · anti-dandruff</text>
+</svg>
