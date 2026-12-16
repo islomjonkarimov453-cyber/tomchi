@@ -1,0 +1,90 @@
+{% extends 'front/base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Tomchi ilovasini yuklab olish" %}{% endblock %}
+
+{% block content %}
+<section class="wrap app-download">
+  <div class="app-download-head">
+    <p class="section-eyebrow">{% trans "Mobil ilova" %}</p>
+    <h1>{% trans "Tomchi har doim yoningizda" %}</h1>
+    <p class="app-download-lead">
+      {% trans "Ilova to'g'ridan-to'g'ri Tomchi serveriga ulanadi. Bir marta o'rnating — internet bor ekan, har qachon ochsangiz ham katalog, savat, buyurtmalar va profil ishlaydi." %}
+    </p>
+  </div>
+
+  <div class="app-download-grid">
+    <article class="app-card app-card-android">
+      <div class="app-card-icon" aria-hidden="true">🤖</div>
+      <p class="app-card-platform">Android</p>
+      <h2>{% trans "Telefonga o'rnating" %}</h2>
+      <p>
+        {% trans "APK faylni yuklab olib, ustiga bosing. 'Noma'lum manbalardan o'rnatish' ruxsatini tasdiqlang." %}
+      </p>
+      <a class="app-card-btn" href="/media/downloads/Tomchi.apk" download="Tomchi.apk">
+        {% trans "APK ni yuklab olish" %}
+      </a>
+      <p class="app-card-note">{% trans "Android 8.0 va undan yangiroq · 54 MB" %}</p>
+    </article>
+
+    <article class="app-card app-card-iphone">
+      <div class="app-card-icon" aria-hidden="true">📱</div>
+      <p class="app-card-platform">iPhone</p>
+      <h2>{% trans "Bosh ekranga qo'shing" %}</h2>
+      <p>
+        {% trans "Safari'da shu sahifani oching → Ulashish tugmasi → 'Bosh ekranga qo'shish'. Ilova kabi ishlaydi va serverga ulanadi." %}
+      </p>
+      <a class="app-card-btn app-card-btn-light" href="{% url 'index' %}">
+        {% trans "Sahifani ochish" %}
+      </a>
+      <p class="app-card-note">{% trans "iOS 14 va undan yangiroq · App Store talab qilinmaydi" %}</p>
+    </article>
+
+    <article class="app-card app-card-web">
+      <div class="app-card-icon" aria-hidden="true">🌐</div>
+      <p class="app-card-platform">Web</p>
+      <h2>{% trans "Hech narsa yuklash shart emas" %}</h2>
+      <p>
+        {% trans "Kompyuter yoki telefon brauzerida saytning o'zi — barcha funksiyalar shu yerda ishlaydi." %}
+      </p>
+      <a class="app-card-btn app-card-btn-light" href="{% url 'index' %}">
+        {% trans "Saytga o'tish" %}
+      </a>
+      <p class="app-card-note">{% trans "tomchi.pythonanywhere.com" %}</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.app-download { padding: 42px 20px 64px; }
+.app-download-head { max-width: 720px; margin-bottom: 30px; }
+.app-download-head h1 { margin: 6px 0 12px; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+.app-download-lead { margin: 0; color: #64748b; font-size: 16px; line-height: 1.65; }
+.app-download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.app-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 26px; border: 1px solid #e2e8f0; border-radius: 18px;
+  background: #fff; box-shadow: 0 8px 28px rgba(15, 23, 42, .05);
+}
+.app-card-android { border-top: 4px solid #06b6d4; }
+.app-card-iphone { border-top: 4px solid #0f172a; }
+.app-card-web { border-top: 4px solid #22c55e; }
+.app-card-icon { font-size: 34px; line-height: 1; }
+.app-card-platform { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #06b6d4; }
+.app-card h2 { margin: 0; font-size: 22px; }
+.app-card p { margin: 0; color: #64748b; font-size: 14px; line-height: 1.6; }
+.app-card-btn {
+  display: inline-block; margin-top: 8px; padding: 13px 18px; border-radius: 12px;
+  background: #06b6d4; color: #fff; font-weight: 700; text-align: center; text-decoration: none;
+}
+.app-card-btn:hover { background: #0891b2; }
+.app-card-btn-light { background: #0f172a; color: #fff; }
+.app-card-btn-light:hover { background: #1e293b; }
+.app-card-note { margin-top: 2px !important; font-size: 12px !important; color: #94a3b8 !important; }
+@media (prefers-color-scheme: dark) {
+  .app-card { background: #0f172a; border-color: #1e293b; }
+  .app-card h2 { color: #f8fafc; }
+  .app-download-head h1 { color: #f8fafc; }
+}
+</style>
+{% endblock %}

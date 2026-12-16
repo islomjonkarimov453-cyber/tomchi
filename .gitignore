@@ -17,6 +17,8 @@ db.sqlite3
 # Django
 staticfiles/
 media/users/
+# APK serverga to'g'ridan (API orqali) yuklanadi, Git'ga kirmaydi
+media/downloads/*.apk
 
 # Zaxira nusxalar
 backups/

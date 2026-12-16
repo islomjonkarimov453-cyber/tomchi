@@ -427,3 +427,8 @@ def add_review(request, cart_code):
 
 def thank_you(request):
     return render(request, 'front/thank-you.html')
+
+
+def download_app(request):
+    """Android / iPhone / Web uchun yuklab olish sahifasi."""
+    return render(request, 'front/download.html')

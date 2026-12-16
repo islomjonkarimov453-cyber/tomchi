@@ -1,13 +1,13 @@
 /// API manzili bilan ishlash.
 ///
-/// Standart manzil Android emulyator uchun `10.0.2.2` (kompyuterning
-/// localhost'i). Haqiqiy telefonda ilova sozlamalarida kompyuterning
-/// lokal IP manzilini kiritish kerak, masalan:
-/// `http://192.168.1.10:8000/api`.
+/// Standart manzil — ishlab chiqarishdagi PythonAnywhere backend:
+/// `https://tomchi.pythonanywhere.com/api`.
+/// Boshqa serverga ulanish uchun build vaqtida `--dart-define=API_BASE_URL=...`
+/// berish yoki ilova sozlamalarida manzilni o'zgartirish mumkin.
 class ApiConfig {
   static const String defaultBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://tomchi.onrender.com/api',
+    defaultValue: 'https://tomchi.pythonanywhere.com/api',
   );
 
   static String baseUrl = defaultBaseUrl;

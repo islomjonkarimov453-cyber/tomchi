@@ -64,6 +64,7 @@
       <div class="header-menu" id="menu">
         <nav class="nav" aria-label="{% trans 'Asosiy menyu' %}">
           <a href="{% url 'all_products' %}">{% trans "Katalog" %}</a>
+          <a href="{% url 'download_app' %}">{% trans "Ilovani yuklab olish" %}</a>
           <a href="{% url 'wishlist' %}">{% trans "Saqlanganlar" %}</a>
           {% if user.is_authenticated %}
             <a href="{% url 'orders' %}">{% trans "Buyurtmalar" %}</a>
@@ -121,6 +122,7 @@
         <p class="footer-title">{% trans "Bo'limlar" %}</p>
         <ul>
           <li><a href="{% url 'all_products' %}">{% trans "Katalog" %}</a></li>
+          <li><a href="{% url 'download_app' %}">{% trans "Ilovani yuklab olish" %}</a></li>
           <li><a href="{% url 'wishlist' %}">{% trans "Saqlanganlar" %}</a></li>
           <li><a href="{% url 'cart' %}">{% trans "Savat" %}</a></li>
           <li><a href="{% url 'profile' %}">{% trans "Profil" %}</a></li>

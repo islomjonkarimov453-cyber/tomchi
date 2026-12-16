@@ -28,8 +28,9 @@ flutter pub get
 flutter run
 ```
 
-Standart API manzili: `http://10.0.2.2:8000/api` (Android emulyator uchun
-kompyuterning `localhost` manzili).
+Standart API manzili: `https://tomchi.pythonanywhere.com/api` (ishlab
+chiqarish serveri). Ilova internet orqali shu serverga ulanadi, shuning uchun
+telefon internetga ega bo'lsa, barcha funksiyalar ishlaydi.
 
 ### Haqiqiy telefonda
 
@@ -53,22 +54,35 @@ kompyuterning `localhost` manzili).
 
 ### Android
 
-Eng oson yo'l — `tool\build_android.bat` faylini ikki marta bosing. Skript
-Flutter, JDK va Android SDK'ni o'zi topadi va APK'ni yig'adi.
+Eng oson yo'l:
+
+- Windows: `tool\build_android.bat` faylini ikki marta bosing.
+- macOS/Linux: `./tool/build_android.sh`
+
+Skriptlar Flutter, JDK va Android SDK'ni o'zi topadi, APK'ni PythonAnywhere
+manzili bilan yig'adi.
 
 Qo'lda build qilish:
 
 ```bash
-flutter build apk --release
+flutter build apk --release --dart-define=API_BASE_URL=https://tomchi.pythonanywhere.com/api
 ```
 
 Natija: `build/app/outputs/flutter-apk/app-release.apk`.
 
-Haqiqiy telefonda ishlatish uchun API manzilini build vaqtida berish mumkin:
+Boshqa serverga ulanish uchun `API_BASE_URL` ni o'zgartiring:
 
 ```bash
-flutter build apk --release --dart-define=API_BASE_URL=http://10.144.82.174:8000/api
+flutter build apk --release --dart-define=API_BASE_URL=http://192.168.1.10:8000/api
 ```
+
+### APK'ni telefonga o'rnatish
+
+APK faylni telefonga yuboring (USB, AirDrop, Telegram yoki Wi-Fi orqali) va
+ustiga bosing. Android "Noma'lum manbalardan o'rnatish" ruxsatini so'rashi
+mumkin — ruxsat bering. Ilova o'rnatilgach, internet bor ekan har qachon
+ochilsa ishlaydi; API manzilini **Profil → Sozlamalar → API manzili** dan
+o'zgartirish mumkin.
 
 ### iOS
 

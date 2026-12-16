@@ -61,4 +61,5 @@ urlpatterns = [
         name='cancel_order',
     ),
     path('thank-you/', views.thank_you, name='thank_you'),
+    path('download/', views.download_app, name='download_app'),
 ]

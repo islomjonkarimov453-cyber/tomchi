@@ -33,7 +33,7 @@ if defined ANDROID_HOME set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
 if defined ANDROID_HOME set "PATH=%ANDROID_HOME%\platform-tools;%PATH%"
 
 rem --- API manzili ---
-if not defined API_BASE_URL set "API_BASE_URL=https://tomchi.onrender.com/api"
+if not defined API_BASE_URL set "API_BASE_URL=https://tomchi.pythonanywhere.com/api"
 
 where flutter >nul 2>nul
 if errorlevel 1 (
