@@ -296,6 +296,9 @@ class BannerAdmin(ModelAdmin):
         return format_html('<span class="qv-admin-thumb--empty">yo‘q</span>')
 
 
+MAX_ADMINS = 3
+
+
 @admin.register(models.User)
 class UserAdmin(BaseUserAdmin, ModelAdmin):
     form = UserChangeForm
@@ -322,6 +325,33 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     add_fieldsets = BaseUserAdmin.add_fieldsets + (
         ("Aloqa", {"fields": ("phone", "address")}),
     )
+
+    def _admin_count(self):
+        return models.User.objects.filter(is_staff=True).count()
+
+    def save_model(self, request, obj, form, change):
+        if obj.is_staff:
+            if change:
+                old = models.User.objects.filter(pk=obj.pk).first()
+                if old and not old.is_staff:
+                    if self._admin_count() >= MAX_ADMINS:
+                        from django.contrib import messages
+
+                        messages.error(
+                            request,
+                            f"Eng ko'pi {MAX_ADMINS} ta admin bo'lishi mumkin. Yangi admin qo'shib bo'lmaydi.",
+                        )
+                        return
+            else:
+                if self._admin_count() >= MAX_ADMINS:
+                    from django.contrib import messages
+
+                    messages.error(
+                        request,
+                        f"Eng ko'pi {MAX_ADMINS} ta admin bo'lishi mumkin. Yangi admin qo'shib bo'lmaydi.",
+                    )
+                    return
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(models.OrderReview)
