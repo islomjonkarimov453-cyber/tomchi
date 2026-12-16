@@ -162,6 +162,16 @@ API manzili ilova sozlamalarida o‘zgartiriladi:
 Telefon uchun backend `0.0.0.0:8000` da tinglashi kerak — `scripts\start.ps1`
 buni avtomatik qiladi va lokal IP manzilni ko'rsatadi.
 
+### Yuklab olish sahifasi
+
+Saytda `/download/` manzili bor: Android (APK), iPhone (Safari → "Bosh ekranga
+qo'shish") va Web uchun uchta variant. APK fayli serverda
+`media/downloads/Tomchi.apk` da saqlanadi va `/media/downloads/Tomchi.apk`
+orqali beriladi (Git'ga kirmaydi — qayta yig'ganda shu papkaga nusxalang).
+
+Qayta build qilish (macOS): `cd mobile && ./tool/build_android.sh`, so'ng APK'ni
+`media/downloads/` ga nusxalab serverga yuklang.
+
 iOS build uchun Mac kerak: [`mobile/IOS_BUILD.md`](mobile/IOS_BUILD.md).
 Mac bo'lmasa: [`mobile/IOS_SELF_BUILD.md`](mobile/IOS_SELF_BUILD.md)
 (Codemagic + Sideloadly, bepul Apple ID).
